@@ -1,0 +1,5 @@
+- [ ] Check valid username
+- [ ] Check valid password
+- [ ] Kill a session
+- [ ] Improve sys.nodes to query for a specific nodeId
+- [ ] Improve sys.nodes to query for a specific user

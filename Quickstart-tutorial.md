@@ -3,7 +3,6 @@ Introduction
 
 During this tutorial we will cover how to quickly get Nexus set up and running and explore the basics of Nexus administration.
 
-
 Setup
 =====
 
@@ -15,7 +14,6 @@ This will download and launch the docker image, and will attach to ports 80 (web
 
     docker rm -f nexus
     docker pull nayarsystems/nexus
-
 
 First RPC call
 ==============
@@ -34,7 +32,7 @@ Now let's trigger an RPC request to that service from a different terminal:
 
 This will be the output from the pulling point of view:
 
-    # nxcli pull -u root -p root nexus.srv.hello
+    # nxctl pull -u root -p root nexus.srv.hello
     2016/07/20 06:41:11 Logged as root
     2016/07/20 06:41:11 Pulling nexus.srv.hello
     {
@@ -56,10 +54,16 @@ This will be the output from the pulling point of view:
 
 And this what you'll see in the pushing side:
 
-    # nxcli  push -u root -p root nexus.srv.hello.hi text:"Hello world!"         
+    # nxctl push -u root -p root nexus.srv.hello.hi text:"Hello world!"         
     2016/07/20 06:41:21 Logged as root
     2016/07/20 06:41:28 Result:
     Hi there!
     # 
 
+There we go! our first Nexus RPC call. But what really happened here?
+* First of all, we're using Nexus command line to directly interact with nexus, both for pushing (triggering an RPC request) and for pulling (fetching any pending RPC requests)
+* We've used default credentials: root user, which as you've may guessed, is the administrator user
+* Both the push and the pull are using a hierarchical looking string: _nexus.srv.hello_ is a Nexus path and _nexus.srv.hello.hi_ is the reference to fully qualified Nexus method
+* During push we've set a text parameter for the _hi_ method with value "Hello world!"
+* Finally, in the pulling side, after receiving the request, the command line is asking us how to reply: we've indicated we want to reply successfully with "Hi there!", sending that string to the pushing side
 

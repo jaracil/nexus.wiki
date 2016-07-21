@@ -67,3 +67,9 @@ There we go! our first Nexus RPC call. But what really happened here?
 * During push we've set a text parameter for the _hi_ method with value "Hello world!"
 * Finally, in the pulling side, after receiving the request, the command line is asking us how to reply: we've indicated we want to reply successfully with "Hi there!", sending that string to the pushing side
 
+More about nxctl
+================
+
+So far, we've only dealt with the command line - in further more advanced tutorials, we'll show examples on how to interact using the different available Nexus client APIs - so let's have a deeper look into what it can do:
+
+**_TODO_**

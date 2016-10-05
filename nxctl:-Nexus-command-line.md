@@ -98,3 +98,17 @@ $ nxctl -u root -p root push demo.hello
 2016/10/05 13:13:55 Result:
 Hi there!
 ```
+
+Hello World - Topic version
+---------------------------
+
+
+
+Creating users
+--------------
+```
+$ nxctl -u root -p root user create demo demo
+2016/10/05 13:18:02 Logged as root
+2016/10/05 13:18:02 Creating user "demo" with password "demo"
+2016/10/05 13:18:02 OK
+```

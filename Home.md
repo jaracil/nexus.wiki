@@ -13,12 +13,35 @@ How does it work?
 Nexus is backed by RethinkDB, which implements a reactive paradigm, being the foundation for all Nexus realtime capabilities. 
 
 How does it compare to other RPC/Messaging systems?
-===================================================
+---------------------------------------------------
 
 Currently there are quite a few message broker solutions in the market, so, why did we develop Nexus?
 
 The main characteristic of Nexus is that its protocol is based in JSON-RPC, using different channels to connect to the broker (WebSocket, TCP, HTTP and the SSL variations of them), making it platform agnostic, as today any platform is capable of using any of these channels and speak JSON.
 
+JSON-RPC message exchnage demo
+------------------------------
+*Pull*
+```
+$ ncat localhost 1717
+{"jsonrpc": "2.0", "method": "sys.login", "params": {"user": "root", "pass": "root"}, "id":1}
+{"jsonrpc":"2.0", "result":{"connid":"a126920cd1344042","ok":true,"user":"root"}, "id":1}
+{"jsonrpc": "2.0", "method": "task.pull", "params": {"prefix": "nexus.srv.hello", "timeout": 60}, "id": 2}
+...
+{"jsonrpc":"2.0", "result":{"detach":false, "method":"hi","params":{"text":"Hello world!"},"path":"nexus.srv.hello.","prio":0,"tags":{"@admin":true},"taskid":"a126920c756a6ae847ed10bb52e8ed05d7e5","user":"root"}}
+{"jsonrpc": "2.0", "method": "task.result", "params": {"taskid": "a126920c756a6ae847ed10bb52e8ed05d7e5", "result": "Hi there!"}, "id": 3}
+{"jsonrpc":"2.0","id":3,"result":{"ok":true}}
+```
+
+*Push*
+```
+$ ncat localhost 1717
+{"jsonrpc": "2.0", "method": "sys.login", "params": {"user": "root", "pass": "root"}, "id":1}
+{"jsonrpc":"2.0","id":1,"result":{"connid":"a126920c756a6ae8","ok":true,"user":"root"}}
+{"jsonrpc": "2.0", "method": "task.push", "params": {"method": "nexus.srv.hello.hi", "params": {"text": "Hello world!"}}, "id": 2}
+...
+{"jsonrpc":"2.0","id":2,"result":"Hi there!"}
+```
 Supported languages
 ===================
 

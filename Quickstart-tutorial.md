@@ -24,15 +24,15 @@ nxctl is the command line tool for Nexus and it allows you to not only perform a
 
 First of all let's open a terminal and listen for RPC calls on path "nexus.srv.hello" (for the simplicity of this tutorial, we will use default nexus credentials):
 
-    nxctl --server='ws://localhost' pull -u root -p root nexus.srv.hello
+    nxctl pull -u root -p root nexus.srv.hello
 
 Now let's trigger an RPC request to that service from a different terminal:
 
-    nxctl --server='ws://localhost' push -u root -p root nexus.srv.hello.hi text:"Hello world!"
+    nxctl push -u root -p root nexus.srv.hello.hi text:"Hello world!"
 
 This will be the output from the pulling point of view:
 
-    # nxctl --server='ws://localhost' pull -u root -p root nexus.srv.hello
+    # nxctl pull -u root -p root nexus.srv.hello
     2016/07/20 06:41:11 Logged as root
     2016/07/20 06:41:11 Pulling nexus.srv.hello
     {

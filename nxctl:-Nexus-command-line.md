@@ -104,7 +104,40 @@ Hi there!
 Hello World - Topic version
 ---------------------------
 
+```
+$ nxctl pipe read
+2016/10/05 11:22:48 Connected to localhost
+2016/10/05 11:22:48 Logged as root
+2016/10/05 11:22:48 Pipe created: b6a7f085aeea0bfcd1fd0fb3434b024095ab
+...
+2016/10/05 11:24:56 Got: map[msg:[my first pub] topic:nexus.example.topic] 1
+...
+2016/10/05 11:24:59 Got: map[msg:[my second pub] topic:nexus.example.topic] 1
+```
 
+*Subscriber*
+```
+$ nxctl topic sub b6a7f085aeea0bfcd1fd0fb3434b024095ab nexus.example.topic
+2016/10/05 11:24:50 Connected to localhost
+2016/10/05 11:24:50 Logged as root
+2016/10/05 11:24:50 OK
+```
+
+*Publisher 1*
+```
+$ nxctl topic pub nexus.example.topic "my first pub"
+2016/10/05 11:24:56 Connected to localhost
+2016/10/05 11:24:56 Logged as root
+2016/10/05 11:24:56 Result: map[ok:true sent:1]
+```
+
+*Publisher 2*
+```
+$ ./nxctl topic pub nexus.example.topic "my second pub"
+2016/10/05 11:24:59 Connected to localhost
+2016/10/05 11:24:59 Logged as root
+2016/10/05 11:24:59 Result: map[ok:true sent:1]
+```
 
 Creating users
 --------------

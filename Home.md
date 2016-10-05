@@ -57,17 +57,23 @@ Go
 * Client: https://github.com/nayarsystems/nxgo
 * Sugar: https://github.com/nayarsystems/nxsugar-go
 
+Example: https://github.com/nayarsystems/nxgo/blob/master/demos/go/fibsrv/fibsrv.go
+
 Python
 ------
 
 * Client: https://github.com/jaracil/nxpy
 * Sugar: github.com/nayarsystems/nxsugar-py
 
+Example: https://github.com/jaracil/nxpy/blob/master/examples/fib/fibsrv.py
+
 Javascript
 ----------
 This is a transpilation of the Go client using GopherJS, so they both are always aligned.
 
 * Client: https://github.com/nayarsystems/nxjs
+
+Example: https://github.com/nayarsystems/nxjs#examples
 
 Java
 ----

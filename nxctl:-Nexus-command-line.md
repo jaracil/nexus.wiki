@@ -15,7 +15,7 @@ https://github.com/nayarsystems/nxctl/releases
 Help
 ====
 
-``
+```
 $ nxctl -h
 usage: cli [<flags>] <command> [<args> ...]
 
@@ -63,7 +63,7 @@ Commands:
     unsub <pipe> <topic>
     pub <topic> <data>...
 
-``
+```
 
 Example
 =======

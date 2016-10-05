@@ -31,8 +31,8 @@ Here you will find the reference API: https://github.com/jaracil/nexus/blob/mast
 GoLang
 ------
 
-Client: https://github.com/nayarsystems/nxgo
-Sugar: https://github.com/nayarsystems/nxsugar-go
+* Client: https://github.com/nayarsystems/nxgo
+* Sugar: https://github.com/nayarsystems/nxsugar-go
 
 Python
 ------

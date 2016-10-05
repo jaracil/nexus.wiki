@@ -10,7 +10,7 @@ It supports different communication paradigms:
 How does it work?
 =================
 
-Nexus is backed by RethinkDB, which implements a reactive paradigm, being the foundation for all Nexus realtime capabilities. 
+Nexus is backed by [RethinkDB](https://www.rethinkdb.com/), which implements a reactive paradigm, being the foundation for all Nexus realtime capabilities. 
 
 How does it compare to other RPC/Messaging systems?
 ---------------------------------------------------

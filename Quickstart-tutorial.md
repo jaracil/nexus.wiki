@@ -54,7 +54,7 @@ This will be the output from the pulling point of view:
 
 And this what you'll see in the pushing side:
 
-    # nxctl --server='ws://localhost' push -u root -p root nexus.srv.hello.hi text:"Hello world!"         
+    # nxctl push -u root -p root nexus.srv.hello.hi text:"Hello world!"         
     2016/07/20 06:41:21 Logged as root
     2016/07/20 06:41:28 Result:
     Hi there!

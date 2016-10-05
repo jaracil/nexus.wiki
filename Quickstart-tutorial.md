@@ -18,7 +18,7 @@ This will download and launch the docker image, and will attach to ports 80 (web
 First RPC call
 ==============
 
-nxctl is the command line tool for Nexus and it allows you to not only perform administration tasks for Nexus, but to listen or launch RPC calls. If you have not downloaded the standalone installation, you can use the one included in the docker image. To do so, you'll have to execute an sh inside the container using: 
+nxctl is the [command line tool for Nexus](https://github.com/jaracil/nexus/wiki/nxctl:-Nexus-command-line) and it allows you to not only perform administration tasks for Nexus, but to listen or launch RPC calls. If you have not downloaded the standalone installation, you can use the one included in the docker image. To do so, you'll have to execute an sh inside the container using: 
 
     docker exec -i -t nexus /bin/sh
 

@@ -103,7 +103,7 @@ Hi there!
 
 Hello World - Topic version
 ---------------------------
-
+*Pipe creation*
 ```
 $ nxctl pipe read
 2016/10/05 11:22:48 Connected to localhost

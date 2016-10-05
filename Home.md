@@ -5,7 +5,7 @@ Nexus is an asynchronous lightweight message broker. It allows two (or more) dif
 It supports different communication paradigms:
 
 * RPC: where the listener waits for the sender to trigger an execution, and the sender waits for a response for the message.
-* Pub/Sub: where the sender does not care about any response caused by the message.
+* Pub/Sub: where the sender does not care about any response triggered by the message.
 
 How does it work?
 =================

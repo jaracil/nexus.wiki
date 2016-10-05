@@ -4,11 +4,66 @@ nxctl is command line tool develop to interact with Nexus. It not only allows yo
 
 Download
 ========
+Sources for the command line can be found here:
 
 https://github.com/nayarsystems/nxctl/
 
+And you can fetch a binary release from: 
+
+https://github.com/nayarsystems/nxctl/releases
+
 Help
 ====
+
+``
+$ nxctl -h
+usage: cli [<flags>] <command> [<args> ...]
+
+Nexus command line interface
+
+Flags:
+  -h, --help                     Show context-sensitive help (also try --help-long and --help-man).
+  -s, --server="127.0.0.1:1717"  Server address.
+  -t, --timeout=60               Execution timeout
+  -u, --user="test"              Nexus username
+  -p, --pass="test"              Nexus password
+
+Commands:
+  help [<command>...]
+  shell
+  login <username> <password>
+  push <method> [<params>...]
+  pull <prefix>
+  list [<flags>] [<prefix>]
+  pipe
+    read
+    open <pipeId> <data>...
+  user
+    create <username> <password>
+    delete <username>
+    passwd <username> <password>
+    list [<flags>] [<prefix>]
+    kick <prefix>
+    reload <prefix>
+  sessions
+    list [<flags>] [<prefix>]
+    kick <connId>
+    reload <connId>
+  nodes [<flags>]
+  tags
+    set <user> <prefix> [<tags>...]
+    setj <user> <prefix> <json {tag:value,...}>
+    del <user> <prefix> <tags>...
+  template
+    add <user> <template>
+    del <user> <template>
+    list <user>
+  topic
+    sub <pipe> <topic>
+    unsub <pipe> <topic>
+    pub <topic> <data>...
+
+``
 
 Example
 =======

@@ -133,7 +133,7 @@ $ nxctl topic pub nexus.example.topic "my first pub"
 
 *Publisher 2*
 ```
-$ ./nxctl topic pub nexus.example.topic "my second pub"
+$ nxctl topic pub nexus.example.topic "my second pub"
 2016/10/05 11:24:59 Connected to localhost
 2016/10/05 11:24:59 Logged as root
 2016/10/05 11:24:59 Result: map[ok:true sent:1]

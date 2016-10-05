@@ -19,6 +19,7 @@ Tasks
 =====
 A Task is JSON structure interchanged between two parties during an RPC exchange. It has the following structure:
 
+```
 {
   "Path": "nexus.demo.",
   "Method": "hello_world",
@@ -30,6 +31,7 @@ A Task is JSON structure interchanged between two parties during an RPC exchange
     "@admin": true
   }
 }
+```
 
 * Path:
 * Method:

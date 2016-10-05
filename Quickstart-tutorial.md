@@ -35,6 +35,7 @@ This will be the output from the pulling point of view:
     # nxctl pull -u root -p root nexus.srv.hello
     2016/07/20 06:41:11 Logged as root
     2016/07/20 06:41:11 Pulling nexus.srv.hello
+    ...
     {
       "Path": "nexus.srv.hello.",
       "Method": "hi",
@@ -56,6 +57,7 @@ And this what you'll see in the pushing side:
 
     # nxctl push -u root -p root nexus.srv.hello.hi text:"Hello world!"         
     2016/07/20 06:41:21 Logged as root
+    ...
     2016/07/20 06:41:28 Result:
     Hi there!
     # 

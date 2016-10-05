@@ -5,6 +5,8 @@ nxctl is command line tool develop to interact with Nexus. It not only allows yo
 Download
 ========
 
+https://github.com/nayarsystems/nxctl/
+
 Help
 ====
 

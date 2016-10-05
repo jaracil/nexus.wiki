@@ -32,13 +32,13 @@ A Task is JSON structure interchanged between two parties during an RPC exchange
   }
 }
 ```
-* Method: Is the latest node of the path
-* Path: Is the remaining of the path that is left after removing the *method*
-* Params: Object with the parameters informed in this request
-* Prio: In case that more than one task is pending to be handled, the one with higher priority will be served first. If all tasks in the queue have the same priority, order is not ensured.
-* Detach: 
-* User: User requesting the task
-* Tags: Metadata related to the user
+* **Method**: Is the latest node of the path
+* **Path**: Is the remaining of the path that is left after removing the *method*
+* **Params**: Object with the parameters informed in this request
+* **Prio**: In case that more than one task is pending to be handled, the one with higher priority will be served first. If all tasks in the queue have the same priority, order is not ensured.
+* **Detach**: 
+* **User**: User requesting the task
+* **Tags**: Metadata related to the user
 
 Channels / Topics
 =================

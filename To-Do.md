@@ -1,5 +1,0 @@
-- [ ] Check valid username on create user
-- [ ] Check valid password on create user ¿min chars?
-- [ ] Kill a session
-- [ ] Improve sys.nodes to query for a specific nodeId
-- [ ] Improve sys.nodes to query for a specific user

@@ -4,10 +4,12 @@ Every component in Nexus is organized in a tree structure, and the string result
 
 If we want to know the path to _hello_world_ node in the following tree:
 
+```
 nexus
 ├─ demo
-│  └─ _hello_world_
+│  └─ hello_world
 └─ ...
+```
 
 It would be: nexus.demo.hello_world
 

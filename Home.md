@@ -37,15 +37,15 @@ Sugar: https://github.com/nayarsystems/nxsugar-go
 Python
 ------
 
-Client: https://github.com/jaracil/nxpy
-Sugar: github.com/nayarsystems/nxsugar-py
+* Client: https://github.com/jaracil/nxpy
+* Sugar: github.com/nayarsystems/nxsugar-py
 
 Javascript
 ----------
 
-Client: https://github.com/nayarsystems/nxjs
+* Client: https://github.com/nayarsystems/nxjs
 
 Java
 ----
 
-Client: 
+* Client: 

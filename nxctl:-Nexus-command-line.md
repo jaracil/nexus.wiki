@@ -67,3 +67,34 @@ Commands:
 
 Example
 =======
+Following commands must be launched in different terminals, as some of these actions are block until their counterparty is triggered.
+
+Hello World
+-----------
+*Pull*:
+```
+$ nxctl -u root -p root pull demo
+2016/10/05 13:13:46 Logged as root
+2016/10/05 13:13:46 Pulling demo
+{
+  "Path": "demo.",
+  "Method": "hello",
+  "Params": {},
+  "Prio": 0,
+  "Detach": false,
+  "User": "root",
+  "Tags": {
+    "@admin": true
+  }
+}
+[R]esult or [E]rror? r
+Result: Hi there!
+```
+
+*Push*:
+```
+$ nxctl -u root -p root push demo.hello
+2016/10/05 13:13:49 Logged as root
+2016/10/05 13:13:55 Result:
+Hi there!
+```

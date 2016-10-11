@@ -18,7 +18,22 @@ This allows Nexus admins to track down every user action and also control curren
 Tags
 ====
 
-System and user space
+Tags are key-value data pairs related to a user in an specific path. Let's say that user *bob* has the profile *advanced* whenever he is interacting with *systemA* and profile *devops* whenever he does interact with *systemB*. In this case his tags in these paths would be:
+
+Prefix: [path.to.systemA]
+   profile: advanced
+
+Prefix: [path.to.systemB]
+   profile: devops
+
+So a task push triggered by this user to path.to.systemA.check will inherit *profile: advanced* whereas a push to path.to.systemB.deploy will inherit *profile: devops*. Take into account that Nexus does not understand what the *profile* tag means, it's just business user metadata.
+
+This being said, there are a few special tags that are understood and affect how Nexus works. In order to differentiate them from the business-space tags, we have the convention of naming them with an starting @. For example we have:
+
+* @task.push
+* @task.pull
+* @admin
+* @template
 
 Permissions
 ===========

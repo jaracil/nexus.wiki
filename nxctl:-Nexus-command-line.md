@@ -22,17 +22,20 @@ usage: cli [<flags>] <command> [<args> ...]
 Nexus command line interface
 
 Flags:
-  -h, --help                     Show context-sensitive help (also try --help-long and --help-man).
-  -s, --server="127.0.0.1:1717"  Server address.
-  -t, --timeout=60               Execution timeout
-  -u, --user="test"              Nexus username
-  -p, --pass="test"              Nexus password
+  -h, --help             Show context-sensitive help (also try --help-long and --help-man).
+  -s, --server=SERVER    Server address.
+  -t, --timeout=TIMEOUT  Execution timeout
+  -u, --user=USER        Nexus username
+  -p, --pass=PASS        Nexus password
+  -c, --config=CONFIG    Config filename
+      --ignoreapi        Ignore API version check
 
 Commands:
   help [<command>...]
   shell
   login <username> <password>
   push <method> [<params>...]
+  pushj <method> <json {param:value,...}>
   pull <prefix>
   list [<flags>] [<prefix>]
   pipe
@@ -45,6 +48,7 @@ Commands:
     list [<flags>] [<prefix>]
     kick <prefix>
     reload <prefix>
+    max-sessions <username> <max>
   sessions
     list [<flags>] [<prefix>]
     kick <connId>
@@ -57,13 +61,21 @@ Commands:
   template
     add <user> <template>
     del <user> <template>
-    list <user>
+  whitelist
+    add <user> <ip>
+    del <user> <ip>
+  blacklist
+    add <user> <ip>
+    del <user> <ip>
   topic
     sub <pipe> <topic>
     unsub <pipe> <topic>
     pub <topic> <data>...
 
 ```
+
+Configuration files
+===================
 
 Example
 =======

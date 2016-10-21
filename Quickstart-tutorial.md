@@ -8,7 +8,7 @@ Setup
 
 The quickest way to get an instance of Nexus is using the official Docker image available in docker hub:
 
-    docker run -p 80:80 -p 1717:1717 -ti --name nexus -d nayarsystems/nexus -l http://0.0.0.0:80 -l http://0.0.0.0:443 -l tcp://0.0.0.0:1717
+    docker run -p 80:80 -p 1717:1717 -ti --name nexus -d nayarsystems/nexus -l http://0.0.0.0:80 -l tcp://0.0.0.0:1717
 
 This will download and launch the docker image, and will attach to ports 80 (websocket) and 1717 (tcp) of the host box. If you have previously downloaded this image and want to ensure that you're up to date, execute these commands before the previous one:
 

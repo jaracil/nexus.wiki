@@ -74,8 +74,24 @@ Commands:
 
 ```
 
-Configuration files
+Environment files
 ===================
+
+nxctl supports different environment definition files. Those must be stored in one of the following paths:
+
+* /etc/nxctl/
+* $HOME
+* $HOME/.nxctl 
+* $HOME/.config/nxctl 
+* $HOME/.local/config/nxctl 
+* $HOME/%APPDATA%/nxctl
+
+And must be defined either in JSON or YML formats, defining values for:
+* user
+* password
+* server
+
+Having define some environment files, you can use the *-c* or *--config" command line modifier to specify which environment to use. If you create an environment call *default* (default.json or default.yml), those values will be used by default when no modifier is used.
 
 Example
 =======

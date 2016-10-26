@@ -40,4 +40,15 @@ This being said, there are a few special tags that are understood and affect how
 Permissions
 ===========
 
-admin, push, pull, ...
+Authorization in Nexus is handled with special (by convention) tags, all of them name with an starting @. Currently we have:
+
+* @task.push: the user with this tag set to true / 1 is allowed to push task requests to the path associated with this tag
+
+* @task.push: the user with this tag set to true / 1 is allowed to pull task requests to the path associated with this tag
+
+* @admin: 
+
+Other special tags
+==================
+
+@template: user with this tags inherits all tags defined in the associated user path. If the value is a list of paths, they are evaluated from left to right, overwriting in case of conflict with the most recent value.

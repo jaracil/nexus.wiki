@@ -1,83 +1,54 @@
-What is Nexus?
-==============
-Nexus is an asynchronous lightweight message broker. It allows two (or more) different non-connected components to interchange data between them.
+## What is nexus ##
 
-It supports different communication paradigms:
+Nexus is an open source messaging server designed to allow communication and synchronization between multiple distributed components. 
 
-* RPC: where the listener waits for the sender to trigger an execution, and the sender waits for a response for the message.
-* Pub/Sub: where the sender does not care about any response triggered by the message.
+### Efficient ###
 
-How does it work?
-=================
+Written with [Go](https://golang.org/), allows high number of concurrent active connections with good performance.
 
-Nexus is backed by [RethinkDB](https://www.rethinkdb.com/), which implements a reactive paradigm, being the foundation for all Nexus realtime capabilities.
+### Lightweight ###
 
-Nexus accepts JSON-RPC messages with a limit of 32mb for each message.
+¡IoT-friendly! The communication protocol is based on [JSON-RPC](http://www.jsonrpc.org/), allowing to be used from a wide range of devices: from servers to low-resource or embedded devices (Arduino, Raspberry Pi...).
 
-How does it compare to other RPC/Messaging systems?
----------------------------------------------------
+### Reactive ###
+Be efficient, don't poll for data, you will receive it when it's available. Nexus is connection oriented and it's backed by [RethinkDB](https://rethinkdb.com/), what makes it a good fit for real-time applications.
 
-Currently there are quite a few message broker solutions in the market, so, why did we develop Nexus?
+### Scalable ###
+Multi-node design allows to scale horizontally on-demand just by launching more nodes.
 
-The main characteristic of Nexus is that its protocol is based in JSON-RPC, using different channels to connect to the broker (WebSocket, TCP, HTTP and the SSL variations of them), making it platform agnostic, as today any platform is capable of using any of these channels and speak JSON.
+### Platform agnostic ###
+Connections are allowed through TCP, WebSocket and HTTP (with or without SSL).
 
-JSON-RPC message exchnage demo
-------------------------------
-*Pull*
-```
-$ ncat localhost 1717
->>> {"jsonrpc":"2.0", "method": "sys.login", "params": {"user": "root", "pass": "root"}, "id":1}
-<<< {"jsonrpc":"2.0", "result":{"connid":"a126920cd1344042","ok":true,"user":"root"}, "id":1}
->>> {"jsonrpc":"2.0", "method": "task.pull", "params": {"prefix": "nexus.srv.hello", "timeout": 60}, "id": 2}
-...
-<<< {"jsonrpc":"2.0", "result":{"detach":false, "method":"hi","params":{"text":"Hello world!"},"path":"nexus.srv.hello.","prio":0,"tags":{"@admin":true},"taskid":"a126920c756a6ae847ed10bb52e8ed05d7e5","user":"root"}}
->>> {"jsonrpc":"2.0", "method": "task.result", "params": {"taskid": "a126920c756a6ae847ed10bb52e8ed05d7e5", "result": "Hi there!"}, "id": 3}
-<<< {"jsonrpc":"2.0","id":3,"result":{"ok":true}}
-```
+Clients for multiple languages are maintained by Nexus team. They abstract the JSON-RPC protocol to allow easy development.
 
-*Push*
-```
-$ ncat localhost 1717
->>> {"jsonrpc":"2.0", "method": "sys.login", "params": {"user": "root", "pass": "root"}, "id":1}
-<<< {"jsonrpc":"2.0","id":1,"result":{"connid":"a126920c756a6ae8","ok":true,"user":"root"}}
->>> {"jsonrpc":"2.0", "method": "task.push", "params": {"method": "nexus.srv.hello.hi", "params": {"text": "Hello world!"}}, "id": 2}
-...
-<<< {"jsonrpc":"2.0","id":2,"result":"Hi there!"}
-```
-Supported languages
-===================
+- [**nxgo**](https://github.com/nayarsystems/nxgo): Go client
+- [**nxpy**](https://github.com/jaracil/nxpy): Python client
+- [**nxjs**](https://github.com/nayarsystems/nxjs): Javasript transpilation of Go client using [GopherJS](https://github.com/gopherjs/gopherjs)
+- [**nxjava**](https://github.com/nayarsystems/nxjava): Java client
 
-Nexus is develop in Go, but we have implemented client layers for other languages, so the developer does not need to worry about protocol details, using a high level abstraction to interoperate with any other software, no matter the language the other peer is implemented in.
+Developing a client for another language is easy, and some times maybe it's better to use the JSON-RPC protocol directly without a client.
 
-The reference implentation for the client layers is implemented in Go, and usually this will be the one with one step forward, and the rest will be catching up.
+### Feature-rich ###
 
-Here you will find the reference API: https://github.com/jaracil/nexus/blob/master/API.md
+It implements the following objects:
 
-Go
-------
+- **tasks**
+    - Send tasks to a path and wait for them to be resolved.
+    - Get tasks from a path, resolve them and answer with a response or an error.
 
-* Client: https://github.com/nayarsystems/nxgo
-* Sugar: https://github.com/nayarsystems/nxsugar-go
+- **topics**
+    - Subscribe to the paths you are interested to get messages from.
+    - Publish information to a path and all the subscibers will get a copy from it.
 
-Example: https://github.com/nayarsystems/nxgo/blob/master/demos/go/fibsrv/fibsrv.go
+- **pipes**
+    - Create a buffered pipe, pass it to some writers and read from it.
+    - Receive a pipe and write messages addressed to the reader.
 
-Python
-------
+- **locks**
+    - Lock a path if nobody has locked it.
+    - Unlock a path that you previously locked.
 
-* Client: https://github.com/jaracil/nxpy
-* Sugar: github.com/nayarsystems/nxsugar-py
-
-Example: https://github.com/jaracil/nxpy/blob/master/examples/fib/fibsrv.py
-
-Javascript
-----------
-This is a transpilation of the Go client using GopherJS, so they both are always aligned.
-
-* Client: https://github.com/nayarsystems/nxjs
-
-Example: https://github.com/nayarsystems/nxjs#examples
-
-Java
-----
-
-* Client: https://github.com/nayarsystems/nxjava
+- **users**
+    - Login to start a session on nexus and start using tasks, topics, pipes and locks.
+    - Create more users or delete them.
+    - Manage permissions and data associated to users. Use user templates to simplify it.

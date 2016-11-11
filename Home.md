@@ -26,6 +26,8 @@ Clients for multiple languages are maintained by Nexus team. They abstract the J
 - [**nxjs**](https://github.com/nayarsystems/nxjs): Javasript transpilation of Go client using [GopherJS](https://github.com/gopherjs/gopherjs)
 - [**nxjava**](https://github.com/nayarsystems/nxjava): Java client
 
+You can find more examples here: https://github.com/oriolf/nexusintro
+
 Developing a client for another language is easy, and some times maybe it's better to use the JSON-RPC protocol directly without a client.
 
 ### Feature-rich ###

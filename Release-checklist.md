@@ -1,0 +1,8 @@
+- [ ] Bump version file
+- [ ] Release server (Clients will only complain if they connect to older servers)
+- [ ] Release nxgo
+- [ ] Release nxjs
+- [ ] Release nxpy
+- [ ] Release docker image
+    - [ ]  Tag with `:dev` or `:latest` `:x.x.x`
+- [ ] Release nxctl

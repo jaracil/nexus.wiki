@@ -1,4 +1,6 @@
 - [ ] Bump version file
+- [ ] Update API.md
+- [ ] Update wiki
 - [ ] Release server (Clients will only complain if they connect to older servers)
 - [ ] Release nxgo
 - [ ] Release nxjs
